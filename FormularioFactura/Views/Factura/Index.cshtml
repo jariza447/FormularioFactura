@@ -1,0 +1,179 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit [https://go.microsoft.com/fwlink/?LinkID=397860](https://go.microsoft.com/fwlink/?LinkID=397860)
+*@
+@{
+    ViewData["Title"] = "Transacción Factura";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-file-invoice"></i> Sistema de Facturación - Transacción Factura
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form id="facturaForm">
+                        <!-- Sección 1: Datos de la Factura -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label for="numeroFactura" class="form-label">Número de Factura</label>
+                                <input type="text" class="form-control" id="numeroFactura" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="fechaFactura" class="form-label">Fecha de Factura</label>
+                                <input type="date" class="form-control" id="fechaFactura" required>
+                            </div>
+                        </div>
+
+                        <!-- Sección 2: Datos del Cliente -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label for="nitCliente" class="form-label">NIT del Cliente</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="nitCliente" placeholder="Buscar NIT..." required>
+                                    <button type="button" class="btn btn-outline-primary" id="btnBuscarNIT">🔍 Buscar</button>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <label for="nombreCliente" class="form-label">Nombre del Cliente</label>
+                                <input type="text" class="form-control" id="nombreCliente" readonly>
+                            </div>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <label for="cupoCliente" class="form-label">Cupo</label>
+                                <input type="text" class="form-control text-end" id="cupoCliente" readonly>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="plazoCliente" class="form-label">Plazo (días)</label>
+                                <input type="text" class="form-control text-center" id="plazoCliente" readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="carteraCliente" class="form-label">Cartera</label>
+                                <input type="text" class="form-control text-end" id="carteraCliente" readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="disponibleCliente" class="form-label">Disponible</label>
+                                <input type="text" class="form-control text-end font-weight-bold" id="disponibleCliente" readonly>
+                            </div>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label for="fechaVencimiento" class="form-label">Fecha de Vencimiento</label>
+                                <input type="date" class="form-control" id="fechaVencimiento" readonly>
+                            </div>
+                        </div>
+
+                        <!-- Sección 3: Datos del Artículo -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label for="codigoArticulo" class="form-label">Código del Artículo</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="codigoArticulo" placeholder="Buscar artículo...">
+                                    <button type="button" class="btn btn-outline-primary" id="btnBuscarArticulo">🔍 Buscar</button>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <label for="nombreArticulo" class="form-label">Nombre del Artículo</label>
+                                <input type="text" class="form-control" id="nombreArticulo" readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="laboratorio" class="form-label">Laboratorio</label>
+                                <input type="text" class="form-control" id="laboratorio" readonly>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-2">
+                                <label for="naturaleza" class="form-label">Naturaleza</label>
+                                <select class="form-select" id="naturaleza" required>
+                                    <option value="">Seleccione...</option>
+                                    <option value="+">+ (Entrada)</option>
+                                    <option value="-">- (Salida)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="saldoArticulo" class="form-label">Stock</label>
+                                <input type="text" class="form-control text-center" id="saldoArticulo" readonly>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="unidades" class="form-label">Unidades</label>
+                                <input type="number" class="form-control" id="unidades" min="0" step="1">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="costos" class="form-label">Costo Unitario</label>
+                                <input type="number" class="form-control" id="costos" step="0.01" min="0">
+                            </div>
+                            <div class="col-md-3" id="precioVentaContainer" style="display: none;">
+                                <label for="precioVenta" class="form-label">Precio de Venta</label>
+                                <input type="number" class="form-control" id="precioVenta" step="0.01" min="0">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label for="totalCosto" class="form-label">Total Costo</label>
+                                <input type="text" class="form-control text-end" id="totalCosto" readonly>
+                            </div>
+                            <div class="col-md-3" id="totalVentaContainer" style="display: none;">
+                                <label for="totalVenta" class="form-label">Total Venta</label>
+                                <input type="text" class="form-control text-end" id="totalVenta" readonly>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <button type="button" class="btn btn-success" id="btnAgregar">➕ Agregar</button>
+                            </div>
+                        </div>
+
+                        <!-- Sección 4: Grilla de Detalles -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-info border-bottom pb-2">📊 Detalle de la Factura</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-hover" id="tablaDetalles">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Código</th>
+                                                <th>Artículo</th>
+                                                <th>Naturaleza</th>
+                                                <th>Unidades</th>
+                                                <th>Costo Unit.</th>
+                                                <th>Precio Unit.</th>
+                                                <th>Total Costo</th>
+                                                <th>Total Venta</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="detallesBody"></tbody>
+                                        <tfoot class="table-dark">
+                                            <tr>
+                                                <td colspan="6"><strong>TOTALES:</strong></td>
+                                                <td><strong id="totalCostosGeneral">$0.00</strong></td>
+                                                <td><strong id="totalVentasGeneral">$0.00</strong></td>
+                                                <td></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="row">
+                            <div class="col-12 text-center">
+                                <button type="button" class="btn btn-primary btn-lg me-2" id="btnGuardar">💾 Guardar Factura</button>
+                                <button type="button" class="btn btn-secondary btn-lg" id="btnLimpiar">🗑️ Limpiar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modales y sección Scripts omitidos por brevedad; inclúyelos según archivo 93 -->
+@section Scripts {
+    <script src="~/js/factura.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+}
